@@ -1,0 +1,1 @@
+I am working on an Angular 20 project. Always use standalone components and Signals for state management. Avoid outdated decorator-based patterns. Prefer minimal, clean code. When asked for debugging, always reference the provided stack trace or error log.

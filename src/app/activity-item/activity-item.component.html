@@ -1,0 +1,14 @@
+<article class="activity-item" [class.completed]="item.completed">
+  <button type="button" class="check" (click)="onToggle()" [attr.aria-pressed]="item.completed">
+    {{ item.completed ? '✓' : '' }}
+  </button>
+  <div class="details">
+    <h2>{{ item.title }}</h2>
+    @if (item.notes) {
+      <p>{{ item.notes }}</p>
+    }
+  </div>
+  <button type="button" class="remove" (click)="onRemove()" aria-label="Remove routine">
+    <mat-icon>delete</mat-icon>
+  </button>
+</article>

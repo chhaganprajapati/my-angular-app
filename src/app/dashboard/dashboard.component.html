@@ -1,0 +1,71 @@
+<section class="dashboard" aria-label="Daily routine dashboard">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Daily Routine Tracker</p>
+      <h1>Stay on top of your day</h1>
+      <p class="hero-copy">Capture the habits that matter and mark them complete as the day unfolds.</p>
+    </div>
+    <div class="stats" aria-label="Routine summary">
+      <article>
+        <strong>{{ routineItems().length }}</strong>
+        <span>Total</span>
+      </article>
+      <article>
+        <strong>{{ completedCount() }}</strong>
+        <span>Done</span>
+      </article>
+      <article>
+        <strong>{{ pendingCount() }}</strong>
+        <span>Pending</span>
+      </article>
+    </div>
+  </header>
+
+  <form class="composer" (submit)="addRoutine(); $event.preventDefault()">
+    <label class="sr-only" for="routine-title">Routine title</label>
+    <input
+      id="routine-title"
+      type="text"
+      placeholder="Add a new routine"
+      [value]="draft().title"
+      (input)="draft.set({ ...draft(), title: $any($event.target).value })"
+      name="title"
+      autocomplete="off"
+    />
+    <label class="sr-only" for="routine-notes">Routine notes</label>
+    <input
+      id="routine-notes"
+      type="text"
+      placeholder="Notes (optional)"
+      [value]="draft().notes"
+      (input)="draft.set({ ...draft(), notes: $any($event.target).value })"
+      name="notes"
+      autocomplete="off"
+    />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul class="routine-list" aria-live="polite">
+    @for (item of routineItems(); track item.id) {
+      <li>
+        <app-activity-item
+          [item]="item"
+          (toggleComplete)="toggleComplete($event)"
+          (remove)="requestRemoval($event)"
+        />
+      </li>
+    }
+    @empty {
+      <li class="empty-state">No routines yet. Add your first one to get started.</li>
+    }
+  </ul>
+
+  <app-popup
+    [open]="popupOpen()"
+    title="Delete activity"
+    message="Are you sure you want to delete this activity?"
+    confirmLabel="Delete"
+    (confirm)="confirmRemoval()"
+    (cancel)="cancelRemoval()"
+  />
+</section>
