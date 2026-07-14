@@ -1,4 +1,6 @@
 import { Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { of } from 'rxjs';
 
 export interface RoutineItem {
   id: string;
@@ -15,12 +17,11 @@ export interface RoutineDraft {
 
 @Injectable({ providedIn: 'root' })
 export class RoutineService {
-  private readonly storageKey = 'daily-routine-tracker';
   private readonly routines = signal<RoutineItem[]>([]);
   readonly items = this.routines.asReadonly();
 
-  constructor() {
-    this.loadFromStorage();
+  constructor(private readonly http: HttpClient) {
+    this.loadAll();
   }
 
   getAll(): RoutineItem[] {
@@ -49,7 +50,11 @@ export class RoutineService {
     };
 
     this.routines.update((current) => [...current, item]);
-    this.persist();
+    this.http.post<RoutineItem>('/api/routines', item).subscribe({
+      next: () => {},
+      error: (error) => console.error('Unable to persist new routine.', error)
+    });
+
     return item;
   }
 
@@ -68,7 +73,10 @@ export class RoutineService {
     );
 
     if (updated) {
-      this.persist();
+      this.http.put<RoutineItem>(`/api/routines/${id}`, updated).subscribe({
+        next: () => {},
+        error: (error) => console.error('Unable to persist routine update.', error)
+      });
     }
 
     return updated;
@@ -76,31 +84,17 @@ export class RoutineService {
 
   removeRoutine(id: string): void {
     this.routines.update((current) => current.filter((item) => item.id !== id));
-    this.persist();
+
+    this.http.delete(`/api/routines/${id}`).subscribe({
+      next: () => {},
+      error: (error) => console.error('Unable to persist routine removal.', error)
+    });
   }
 
-  private loadFromStorage(): void {
-    try {
-      const raw = localStorage.getItem(this.storageKey);
-
-      if (!raw) {
-        this.routines.set([]);
-        return;
-      }
-
-      const parsed = JSON.parse(raw) as RoutineItem[];
-      this.routines.set(Array.isArray(parsed) ? parsed : []);
-    } catch (error) {
-      console.error('Unable to read routines from storage.', error);
-      this.routines.set([]);
-    }
-  }
-
-  private persist(): void {
-    try {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.routines()));
-    } catch (error) {
-      console.error('Unable to persist routines to storage.', error);
-    }
+  private loadAll(): void {
+    this.http.get<RoutineItem[]>('/api/routines').subscribe({
+      next: (routines) => this.routines.set(Array.isArray(routines) ? routines : []),
+      error: () => this.routines.set([])
+    });
   }
 }

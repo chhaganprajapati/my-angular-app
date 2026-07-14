@@ -1,13 +1,24 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# Angular / Frontend build output
+frontend/node_modules/
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/bazel-out/
+frontend/.angular/
 
-# Node
-/node_modules
+# .NET / Backend build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Logs
 npm-debug.log
 yarn-error.log
 
@@ -15,29 +26,27 @@ yarn-error.log
 .idea/
 .project
 .classpath
-.c9/
 *.launch
 .settings/
 *.sublime-workspace
-
-# Visual Studio Code
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/mcp.json
-.history/*
 
-# Miscellaneous
-/.angular/cache
+# Misc
 .sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
+connect.lock
+coverage/
+libpeerconnection.log
 testem.log
-/typings
+typings/
 __screenshots__/
+
+# Runtime data (DB migrations are tracked, only local data is ignored)
+backend/legacy/server/data/
 
 # System files
 .DS_Store

@@ -15,7 +15,7 @@ export class DashboardComponent {
   readonly routineItems = this.routineService.items;
   readonly completedCount = computed(() => this.routineItems().filter((item) => item.completed).length);
   readonly pendingCount = computed(() => this.routineItems().length - this.completedCount());
-  readonly draft = signal<RoutineDraft>({ title: '' });
+  readonly draft = signal<RoutineDraft>({ title: '', notes: '' });
   readonly popupOpen = signal(false);
   readonly pendingDeletionId = signal<string | null>(null);
 
