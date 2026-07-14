@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: routine-tracker-db
+    environment:
+      POSTGRES_USER: routine_app
+      POSTGRES_PASSWORD: routine_app_dev
+      POSTGRES_DB: routine_tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - routine-db-data:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d
+
+volumes:
+  routine-db-data:
